@@ -495,7 +495,9 @@ class CubPartWholeDataset(CachedSamplesMixin, Dataset):
                 if stem not in f:
                     continue
                 for lbl in part_names:
-                    if lbl in f:
+                    # Exact match: a substring test put every part file of the
+                    # Grosbeak species into the "beak" slot ("Grosbeak" contains "beak").
+                    if f == f"{stem}_{lbl}.png":
                         mask_dict[lbl] = os.path.join(class_mask_dir, f)
             if not mask_dict:
                 continue

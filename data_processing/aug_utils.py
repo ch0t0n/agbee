@@ -14,6 +14,7 @@ from typing import Any, Iterable
 import cv2
 import numpy as np
 import yaml
+from PIL import Image
 
 CODES_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = CODES_ROOT / "config.yaml"
@@ -150,9 +151,15 @@ def load_rgb_and_mask(image_path: str | Path, mask_path: str | Path) -> tuple[np
     if img_bgr is None:
         raise FileNotFoundError(f"Cannot read image: {image_path}")
     img = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
-    mask = cv2.imread(str(mask_path), cv2.IMREAD_GRAYSCALE)
-    if mask is None:
+    # Read class ids through image_cache.read_mask_array's rule: Fish-Vista masks are
+    # palette ("P") PNGs whose palette indices are the class ids, and
+    # cv2.IMREAD_GRAYSCALE would return palette-colour luminance (e.g. 48, 157) instead.
+    if not Path(mask_path).is_file():
         raise FileNotFoundError(f"Cannot read mask: {mask_path}")
+    im = Image.open(mask_path)
+    if im.mode != "P":
+        im = im.convert("L")
+    mask = np.asarray(im, dtype=np.uint8)
     if mask.shape[:2] != img.shape[:2]:
         mask = cv2.resize(mask, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_NEAREST)
     return img, mask

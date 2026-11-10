@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Run outputs (models, metrics, logs, plots, caches, resume markers).
+# The frozen train/val/test splits are tracked on purpose for reproducibility.
+outputs/*/*
+!outputs/*/frozen_splits/
+outputs/*/frozen_splits/*
+!outputs/*/frozen_splits/*.json
+.experiment_state*/
+
+# Trained models / weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.pkl
+*.joblib
+
+# Logs and Lightning/TensorBoard/W&B artifacts
+*.log
+lightning_logs/
+wandb/
+runs/
+nohup.out
+
+# Datasets and caches
+data/
+*.zip
+*.tar
+*.tar.gz
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

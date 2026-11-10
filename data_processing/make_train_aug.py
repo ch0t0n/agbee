@@ -96,7 +96,9 @@ def _cub_mask_dict(class_mask_dir: Path, stem: str, part_names: list[str]) -> di
         if stem not in f.name:
             continue
         for lbl in part_names:
-            if lbl in f.name:
+            # Exact match: a substring test put every part file of the
+            # Grosbeak species into the "beak" slot ("Grosbeak" contains "beak").
+            if f.name == f"{stem}_{lbl}.png":
                 masks[lbl] = str(f)
     return masks
 
